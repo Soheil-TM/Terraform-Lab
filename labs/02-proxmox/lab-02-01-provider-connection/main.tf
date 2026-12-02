@@ -17,3 +17,22 @@ provider "proxmox" {
   insecure = true
 }
 
+resource "proxmox_virtual_environment_vm" "vm01" {
+  name      = "terraform-vm01"
+  node_name = "pve"
+  vm_id     = 100
+  cpu {
+    cores = 1
+  }
+
+  memory {
+    dedicated = 512
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    interface    = "scsi0"
+    size         = 8
+  }
+}
+
