@@ -21,6 +21,9 @@ resource "proxmox_virtual_environment_vm" "vm01" {
   name      = "terraform-vm01"
   node_name = "pve"
   vm_id     = 100
+
+  pool_id = "terraform-lab"
+
   cpu {
     cores = 1
   }
@@ -33,6 +36,11 @@ resource "proxmox_virtual_environment_vm" "vm01" {
     datastore_id = "local-lvm"
     interface    = "scsi0"
     size         = 8
+  }
+
+  network_device {
+    bridge = "vmbr0"
+    model  = "virtio"
   }
 }
 
